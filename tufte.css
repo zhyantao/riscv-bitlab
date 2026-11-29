@@ -35,6 +35,71 @@
   font-display: swap;
 }
 
+/* ---------- 中文宋体（与 docs 站一致） ----------
+   Source Han Serif SC（即 Noto Serif SC）子集，由 scripts/subset_cjk_fonts.py
+   按本站字符清单重建；unicode-range 只认领 CJK 区段，拉丁继续走 ET Book。
+   斜体别名指向正体轮廓：中文无真斜体，斜体标题里中文保持正立（拉丁仍倾斜）。 */
+@font-face {
+  font-family: "Source Han Serif SC";
+  src: url("fonts/source-han-serif-sc/source-han-serif-sc-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Source Han Serif SC";
+  src: url("fonts/source-han-serif-sc/source-han-serif-sc-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic; /* 斜体上下文里中文正立 */
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Source Han Serif SC";
+  src: url("fonts/source-han-serif-sc/source-han-serif-sc-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Source Han Serif SC";
+  src: url("fonts/source-han-serif-sc/source-han-serif-sc-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic; /* 斜体上下文里中文正立 */
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+/* ---------- 代码等宽（与 docs 站一致） ----------
+   JetBrains Mono（SIL OFL）子集到拉丁与代码符号，优先于 Consolas；
+   CJK 不在其 unicode-range 内，代码中的中文落到微软雅黑/苹方。 */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono/jetbrains-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2190-21FF, U+2500-25FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono/jetbrains-mono-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2190-21FF, U+2500-25FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono/jetbrains-mono-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2190-21FF, U+2500-25FF;
+}
+
 /* ---------- 设计令牌 ---------- */
 :root {
   --bg: #fffff8;            /* Tufte 纸面 */
@@ -45,11 +110,15 @@
   --rule: #333333;          /* booktabs 粗线 */
   --accent: #a00000;        /* Tufte 深红 */
   --accent-soft: #f3e6e0;   /* 深红的纸面淡底 */
-  --serif: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia,
-           "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  --sans: "Gill Sans", "Gill Sans MT", "Gotham Narrow", Lato, Calibri,
-          "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  --serif: "ET Book", "Source Han Serif SC", ETBembo, "Songti SC", "STSongti-SC",
+           "Noto Serif CJK SC", "Source Han Serif", "SimSun", Palatino,
+           "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans MT", Lato, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", Calibri, sans-serif;
+  /* 中文在代码里没有等宽字面，落到微软雅黑/苹方（黑体），而不是宋体 */
+  --mono: Menlo, "SF Mono", "JetBrains Mono", Consolas, "Cascadia Mono",
+          "Liberation Mono", "Courier New", Courier, "Microsoft YaHei",
+          "PingFang SC", monospace;
 }
 
 /* ---------- 基础 ---------- */
@@ -66,6 +135,10 @@ body {
   font-family: var(--serif);
   background-color: var(--bg);
   color: var(--fg);
+  /* 与 docs 站一致：基准字号略大于浏览器默认，字距微松，禁用伪粗体/伪斜体 */
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  font-synthesis: none;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -116,7 +189,7 @@ nav {
 }
 nav a {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
@@ -152,13 +225,13 @@ header > nav.site-nav a[aria-current="page"]::after { content: "\000a0\0003e"; }
 main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; }
 
 /* ---------- 标题（Tufte：h1 直立、h2/h3 斜体衬线） ---------- */
-h1 { font-weight: 400; font-family: var(--serif); }
+h1 { font-weight: 400; font-family: var(--serif); font-size: 34px; }
 h2, h3 { font-family: var(--serif); font-weight: 400; font-style: italic; }
-h2 { font-size: 22px; line-height: 1.25; }
-h3 { font-size: 17px; line-height: 1.3; }
+h2 { font-size: 26px; line-height: 1.25; }
+h3 { font-size: 21px; line-height: 1.3; }
 
 /* ---------- 正文 ---------- */
-p, li { line-height: 1.65; }
+p, li { line-height: 1.75; }
 .desc, .tip, .help, .hint { color: var(--muted); }
 
 /* ---------- 卡片：细线纸面，直角为主 ---------- */
@@ -174,15 +247,15 @@ p, li { line-height: 1.65; }
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 10px;
 }
 caption { text-align: left; color: var(--muted); padding: 6px 0; font-style: italic; }
 th, td {
   text-align: left;
-  padding: 6px 8px;
+  padding: 7px 9px;
   border-bottom: 1px solid var(--line);
-  line-height: 1.55;
+  line-height: 1.6;
   vertical-align: middle;
 }
 thead th, th {
@@ -190,7 +263,7 @@ thead th, th {
   color: var(--fg);
   font-weight: 600;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.03em;
   border-bottom: 1px solid var(--rule);
 }
@@ -202,6 +275,8 @@ tr.hover, tr.active { background: #f7f2e8; }
 /* ---------- 代码 ---------- */
 code, pre {
   font-family: var(--mono);
+  font-size: 0.87em;
+  letter-spacing: 0;
   background: #f2f1e8;
   padding: 1px 5px;
   border-radius: 2px;
@@ -256,7 +331,7 @@ header select { background-color: #fffdf6; font-family: var(--sans); font-size: 
 
 /* ---------- 标签：深红纸面小签 ---------- */
 .tag {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--accent);
   background: var(--accent-soft);
   border: 1px solid #e3ccc3;
@@ -273,7 +348,7 @@ header select { background-color: #fffdf6; font-family: var(--sans); font-size: 
   border-left: 3px solid var(--accent);
   padding: 10px 14px;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 .notes p { margin: 4px 0; }
@@ -283,7 +358,7 @@ header select { background-color: #fffdf6; font-family: var(--sans); font-size: 
 .error:empty, .value-error:empty { display: none; }
 
 /* ---------- 位域格 / 字段格（暖纸淡彩，沿用分类语义） ---------- */
-.bit-labels span { font: 11px var(--mono); text-align: center; color: var(--muted); padding: 3px 0; }
+.bit-labels span { font: 12px var(--mono); text-align: center; color: var(--muted); padding: 3px 0; }
 
 .field, .cell {
   border: 1px solid #b9b7a5;
@@ -356,7 +431,7 @@ footer.site-footer hr.slender {
 footer.site-footer .credits {
   text-align: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.04em;
 }
 ul.footer-links {

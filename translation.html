@@ -10,37 +10,37 @@
   /* 页面专属布局（基础主题见 tufte.css） */
   h2 { margin:0; }
   .heading { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .desc { font-size:14px; line-height:1.7; }
-  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:16px; font-size:14px; }
+  .desc { font-size:15px; line-height:1.7; }
+  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:16px; font-size:15px; }
   .control { display:flex; flex-direction:column; gap:8px; }
   .control :is(input, select) { flex:1; }
   .control.grow { flex:1 1 300px; }
   select { padding:8px 30px 8px 12px; }  /* 右侧 30px 留给下拉箭头 */
   input, button { padding:8px 12px; }
   input { width:100%; }
-  button { font-size:13px; }
-  .examples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; font-size:13px; }
-  .error { font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+  button { font-size:14px; }
+  .examples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; font-size:14px; }
+  .error { font-size:15px; line-height:1.7; overflow-wrap:anywhere; }
   .scroll { overflow-x:auto; padding:4px 2px 8px; }
   .bit-labels, .bit-row { display:grid; grid-template-columns:repeat(var(--bits),minmax(0,1fr)); min-width:1024px; }
   .bit-row { margin-bottom:10px; }
   .field { min-width:0; min-height:68px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
-  .field-name { font:600 13px/1.4 var(--mono); }
-  .field code { background:transparent; padding:0; font-size:12px; }
-  table { font-size:13px; margin-top:10px; }
+  .field-name { font:600 14px/1.4 var(--mono); }
+  .field code { background:transparent; padding:0; font-size:13px; }
+  table { font-size:14px; margin-top:10px; }
   td code { white-space:nowrap; }
-  .notes { padding:12px 14px; margin-top:16px; font-size:13px; line-height:1.8; }
-  .sub-title { font-size:15px; font-weight:600; font-style:normal; margin:24px 0 6px; }
+  .notes { padding:12px 14px; margin-top:16px; font-size:15px; line-height:1.8; }
+  .sub-title { font-size:17px; font-weight:600; font-style:normal; margin:24px 0 6px; }
   .walk svg { display:block; width:100%; height:auto; min-width:900px; }
-  .result { line-height:1.9; font-size:14px; overflow-wrap:anywhere; }
-  ol { padding-left:24px; font-size:14px; line-height:1.9; }
+  .result { line-height:1.9; font-size:16px; overflow-wrap:anywhere; }
+  ol { padding-left:24px; font-size:15px; line-height:1.9; }
   .pte-scroll { overflow-x:auto; padding:4px 2px 8px; contain:layout paint; }
   .pte-bitvalues, .pte-cells { display:grid; grid-template-columns:repeat(64,minmax(0,1fr)); min-width:1024px; contain:layout paint; }
   .pte-bitvalues { margin-bottom:10px; }
-  .pte-bitvalues .bit-value { padding:4px 0; font:13px var(--mono); cursor:pointer; }
-  .pte-cell { min-width:0; min-height:56px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid #b9b7a5; font:600 12px/1.4 var(--mono); cursor:pointer; position:relative; user-select:none; -webkit-user-select:none; }
+  .pte-bitvalues .bit-value { padding:4px 0; font:14px var(--mono); cursor:pointer; }
+  .pte-cell { min-width:0; min-height:56px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid #b9b7a5; font:600 13px/1.4 var(--mono); cursor:pointer; position:relative; user-select:none; -webkit-user-select:none; }
   .pte-cell.rsv { cursor:default; }
-  .pte-cell .pte-cell-value { font-size:11px; }
+  .pte-cell .pte-cell-value { font-size:12px; }
   .pte-cell::after {
     content: "";
     position: absolute;
@@ -57,10 +57,10 @@
   .pte-value-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 6px; }
   .pte-value-row input { width:24ch; }
   .pte-ops { display:flex; flex-wrap:wrap; gap:8px; }
-  .pte-binary { display:block; font:12px/1.8 var(--mono); margin:6px 0; overflow-wrap:anywhere; }
-  .pte-error { font-size:13px; }
-  .pte-summary { font-size:13px; color:#7c0000; margin:6px 0; }
-  .pte-meaning { color:#7c0000; font-size:12px; line-height:1.4; }
+  .pte-binary { display:block; font:13px/1.8 var(--mono); margin:6px 0; overflow-wrap:anywhere; }
+  .pte-error { font-size:14px; }
+  .pte-summary { font-size:14px; color:#7c0000; margin:6px 0; }
+  .pte-meaning { color:#7c0000; font-size:13px; line-height:1.4; }
   #pte-fields input { width:14ch; }
   @media (max-width:600px) { main { padding:12px; } .card, .intro { padding:14px; } }
 </style>

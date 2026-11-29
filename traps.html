@@ -9,39 +9,39 @@
 <style>
   /* 页面专属布局：线性排查向导（基础主题见 tufte.css） */
   .intro, .card { padding:14px 16px; margin-bottom:14px; }
-  p, li { line-height:1.5; font-size:13px; }
+  p, li { line-height:1.7; font-size:15px; }
   .card p { margin:6px 0; }
   .intro > p:first-child { margin-top:0; }
-  h2 { margin:0; font-size:17px; }
-  h3 { font-size:14px; margin:12px 0 6px; }
-  .optional { font-size:12px; font-weight:400; color:var(--muted); }
-  .help { font-size:12.5px; }
-  .notes { padding:8px 10px; margin-top:8px; font-size:13px; line-height:1.5; }
-  .binary { font:13px/1.8 var(--mono); overflow-wrap:anywhere; }
-  .result-title { font-size:15px; font-weight:600; font-style:normal; margin:10px 0 0; }
+  h2 { margin:0; font-size:22px; }
+  h3 { font-size:17px; margin:12px 0 6px; }
+  .optional { font-size:13px; font-weight:400; color:var(--muted); }
+  .help { font-size:14px; }
+  .notes { padding:8px 10px; margin-top:8px; font-size:15px; line-height:1.6; }
+  .binary { font:14px/1.8 var(--mono); overflow-wrap:anywhere; }
+  .result-title { font-size:17px; font-weight:600; font-style:normal; margin:10px 0 0; }
   .scroll { overflow-x:auto; padding:2px 2px 4px; }
-  table { font-size:12px; margin-top:6px; }
+  table { font-size:14px; margin-top:6px; }
   caption { font-weight:600; font-style:normal; padding:6px 0; }
   th, td { padding:6px; line-height:1.5; }
   .context-grid, .gpr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px 12px; margin-top:12px; }
   .gpr-grid { grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); }
-  .input-group { display:flex; flex:1 1 200px; flex-direction:column; gap:4px; font-size:12px; min-width:0; }
+  .input-group { display:flex; flex:1 1 200px; flex-direction:column; gap:4px; font-size:14px; min-width:0; }
   .input-group label { line-height:1.4; overflow-wrap:anywhere; }
   .input-group :is(input, select) { width:100%; }
   .gpr-source { background:#e9eff4; border-radius:2px; outline:2px solid #7a94ad; padding:4px; }
-  .diagnostic { padding:8px 10px; border-left:3px solid #b0aea0; background:#f7f4ea; margin:8px 0 0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; white-space:pre-line; }
+  .diagnostic { padding:8px 10px; border-left:3px solid #b0aea0; background:#f7f4ea; margin:8px 0 0; font-size:14px; line-height:1.6; overflow-wrap:anywhere; white-space:pre-line; }
   .diagnostic[data-state="fault"] { border-color:#b91c1c; background:#f9ecec; }
   .diagnostic[data-state="candidate"] { border-color:#55544a; background:#f2f1e8; }
   [hidden] { display:none !important; }
-  #trap-summary { font-size:13.5px; line-height:1.7; }
+  #trap-summary { font-size:15px; line-height:1.7; }
   .register-input-row { display:flex; gap:4px; align-items:center; min-width:0; }
   .register-input-row input { flex:1; width:0; min-width:0; }
-  .register-input-row button { flex:none; padding:4px 6px; font-size:11px; }
-  main :is(input, select) { height:32px; padding:5px 8px; font-size:12px; }
+  .register-input-row button { flex:none; padding:4px 6px; font-size:13px; }
+  main :is(input, select) { height:32px; padding:5px 8px; font-size:14px; }
   main select { padding-right:26px; }
   .pte-input { min-width:0; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-  a.action-button { display:inline-flex; align-items:center; justify-content:center; padding:5px 8px; border:1px solid var(--accent); border-radius:2px; background:var(--accent); color:#fff; text-decoration:none; font-size:12px; line-height:1.5; }
+  a.action-button { display:inline-flex; align-items:center; justify-content:center; padding:5px 8px; border:1px solid var(--accent); border-radius:2px; background:var(--accent); color:#fff; text-decoration:none; font-size:14px; line-height:1.5; }
   a.action-button:hover { background:#7c0000; border-color:#7c0000; color:#fff; }
   .title-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
   .title-actions h2 { margin:0; margin-right:auto; }
@@ -50,7 +50,7 @@
 
   /* —— 线性向导 —— */
   .wizard-progress { border:1px solid var(--line); border-left:4px solid var(--accent); background:#f7f4ea; border-radius:2px; padding:10px 12px; margin:10px 0 0; }
-  .wizard-path { font:12px/1.6 var(--mono); color:var(--muted); margin:0 0 6px; overflow-wrap:anywhere; }
+  .wizard-path { font:13px/1.6 var(--mono); color:var(--muted); margin:0 0 6px; overflow-wrap:anywhere; }
   .wizard-counts { margin:4px 0; }
   #next-step { font-weight:600; margin-bottom:0; cursor:pointer; }
   .wizard-step { position:relative; padding:14px 16px 16px; border-left-width:4px; transition:border-color .15s, background .15s, box-shadow .15s; }
@@ -65,19 +65,19 @@
   .step-status[data-state="blocked"] { color:#fff; background:#b45309; border-color:#b45309; }
   .step-status[data-state="conflict"] { color:#fff; background:#b91c1c; border-color:#b91c1c; }
   .step-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:4px; }
-  .step-head h2 { font-style:normal; font-size:16px; font-family:var(--sans); font-weight:600; }
-  .step-num { flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:inline-flex; align-items:center; justify-content:center; font:600 13px/1 var(--sans); }
+  .step-head h2 { font-style:normal; font-size:17px; font-family:var(--sans); font-weight:600; }
+  .step-num { flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:inline-flex; align-items:center; justify-content:center; font:600 14px/1 var(--sans); }
   .wizard-step[data-state="done"] .step-num { background:#4a7c3f; }
   .wizard-step[data-state="todo"] .step-num { background:#9a988c; }
   .step-status { margin-left:4px; }
-  .step-clear { margin-left:auto; padding:3px 8px; font-size:11px; }
-  .step-subhead { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-style:normal; font-family:var(--sans); font-weight:600; font-size:13px; margin:14px 0 0; }
+  .step-clear { margin-left:auto; padding:3px 8px; font-size:12px; }
+  .step-subhead { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-style:normal; font-family:var(--sans); font-weight:600; font-size:14px; margin:14px 0 0; }
   .wizard-step .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px 10px; align-items:end; }
   .wizard-step .controls .width-pair { display:contents; }
   .step-evidence { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
   .step-evidence:empty { display:none; }
   .evidence-item { border:1px solid var(--line); border-left:4px solid #b45309; border-radius:2px; padding:8px 10px; overflow-wrap:anywhere; list-style:none; }
-  .evidence-item > strong { font-family:var(--sans); font-size:12.5px; }
+  .evidence-item > strong { font-family:var(--sans); font-size:14px; }
   .evidence-item[data-state="provided"] { border-color:#a9c39a; border-left-color:#4a7c3f; background:#eef3e6; }
   .evidence-item[data-state="provided"] > strong { color:#3d6b34; }
   .evidence-item[data-state="missing"], .evidence-item[data-state="conflict"] { border-color:#dcaea8; border-left-color:#b91c1c; background:#f9ecec; }
@@ -86,8 +86,8 @@
   .evidence-item p { margin:6px 0; }
   .evidence-item .action-button { margin-top:4px; }
   details#extra-register-inputs { margin:12px 0 0; padding:8px 10px; border:1px solid var(--line); border-radius:2px; }
-  details#extra-register-inputs > summary { cursor:pointer; font-size:13px; font-weight:600; }
-  details#extra-register-inputs h3 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-style:normal; font-family:var(--sans); font-size:13px; }
+  details#extra-register-inputs > summary { cursor:pointer; font-size:14px; font-weight:600; }
+  details#extra-register-inputs h3 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-style:normal; font-family:var(--sans); font-size:14px; }
   details#extra-register-inputs h3 button { margin-left:auto; font-weight:400; }
   @media (max-width:600px) { main { padding:12px; } .card, .intro { padding:10px; } .wizard-step .controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 8px; } }
   @media (max-width:360px) { .wizard-step .controls { grid-template-columns:minmax(0,1fr); } }
@@ -115,9 +115,10 @@
 </header>
 <main>
   <section id="input-panel" class="intro" aria-labelledby="page-heading">
-    <div class="title-actions"><h2 id="page-heading">异常与中断 · 线性排查</h2><button id="load-fault-example" type="button">加载完整示例（覆盖当前输入）</button><button id="clear-all" class="secondary" type="button">清空全部</button></div>
+    <div class="title-actions"><h2 id="page-heading">异常与中断 · 线性排查</h2><button id="load-fault-example" type="button">加载完整示例（覆盖当前输入）</button><button id="load-access-fault-example" type="button">加载真实访问故障示例（覆盖当前输入）</button><button id="clear-all" class="secondary" type="button">清空全部</button></div>
     <p class="help">按下面步骤顺序填写即可：每一步只问这一步需要的现场，卡片左边的状态条会提示缺什么；填好原因码后，与本次原因无关的步骤会自动收起，只留一条能走到根因的主线。</p>
     <p class="help" id="default-fault-note" hidden>已加载模拟完整示例：RV64 · M 目标 · 存储页故障（mcause=15）。sw a1,16(s1) 指令、EPC / tval、s1 / a1 现场、入口 mstatus、medeleg、satp 与 Sv39 三级 PTE 均已填齐，逐级寻址与基础权限检查可完整走通（候选 PA=0x300000c0）。该现场为演示数据，不代表任何真实硬件；medeleg=0 表示异常未委托，故落入 M。</p>
+    <p class="help" id="access-fault-note" hidden>已加载真实日志示例：RV64 · M 模式来源 · 存储访问故障（mcause=7），取自 noc_order.tc 第 23 轮。EPC=0x80200de6、tval=0x200000000；satp=0（Bare，无分页），与“访问故障而非页故障”互相印证。medeleg=0xf4b4fd 第 7 位为 1，但异常源自 M 模式，委托不生效，仍落入 M。x13 与 tval 同值（0x200000000），是地址来源的直接线索；故障指令机器码日志未采集，需从同一轮 ELF 补齐。</p>
     <p id="example-sync-status" class="help" role="status"></p>
     <div class="wizard-progress" id="wizard-progress" hidden>
       <p class="wizard-path" id="wizard-path"></p>
@@ -598,6 +599,14 @@ function renderContext(result) {
     const relevantInputs = result?.interrupt ? [prefix + 'ie', prefix + 'ip', 'mideleg', ...(target === 'VS' ? ['hideleg'] : [])] : ['medeleg', ...(target === 'VS' ? ['hedeleg'] : [])];
     const missing = relevantInputs.filter(id => absent.includes(id));
     if (missing.length) lines.unshift('要判断当前' + (result?.interrupt ? '中断' : '异常') + '的递送路径，还需要：' + missing.join('、') + '。');
+    if (!result?.interrupt) {
+      const statusValue = inputValue('status', xlen);
+      if (statusValue !== null) {
+        const mpp = Number((statusValue >> 11n) & 3n);
+        if (mpp === 3) lines.push('异常源自 M 模式（MPP=M，需为入口现场）：medeleg 不参与递送，无论委托位如何，本次异常都落入 M。');
+        else if (mpp < 2) lines.push('异常源自 ' + (mpp === 0 ? 'U' : 'S') + ' 模式（需为入口现场）：medeleg 对应位为 1 才落入 S/HS，否则落入 M。');
+      }
+    }
     lines.push('上面只是快照里的位值，不代表中断一定被递送：挂起位可能已被 handler 清除；VS 中断在委托前后编号会变（2/6/10 → 1/5/9），别跨 CSR 直接对比同一位。');
     get('routing-analysis').textContent = lines.join('\n');
   } catch (error) { get('routing-analysis').textContent = error.message; }
@@ -1225,6 +1234,7 @@ function loadDefaultFault() {
   document.querySelectorAll('main input, main textarea').forEach(input => { if (!input.readOnly && input.type !== 'file') input.value = ''; });
   document.querySelectorAll('main select').forEach(select => { select.selectedIndex = 0; });
   get('default-fault-note').hidden = false;
+  get('access-fault-note').hidden = true;
   const values = {
     'trap-target':'M', xlen:'64', mcause:'0xf', mepc:'0x80001234', mtval:'0x3fc000c0',
     status:'0x8000000200000880', 'snapshot-time':'entry', 'gpr-snapshot':'saved',
@@ -1238,6 +1248,26 @@ function loadDefaultFault() {
   Object.entries(values).forEach(([id, value]) => { get(id).value = value; });
   get('gpr-9').value = '0x3fc000b0';   // s1：地址基址
   get('gpr-11').value = '0xdeadbeef';  // a1：待写数据
+}
+
+function loadAccessFaultExample() {
+  const get = id => document.getElementById(id);
+  document.querySelectorAll('main input, main textarea').forEach(input => { if (!input.readOnly && input.type !== 'file') input.value = ''; });
+  document.querySelectorAll('main select').forEach(select => { select.selectedIndex = 0; });
+  get('default-fault-note').hidden = true;
+  get('access-fault-note').hidden = false;
+  const values = {
+    'trap-target':'M', xlen:'64', mcause:'0x7', mepc:'0x80200de6', mtval:'0x200000000',
+    status:'0x40a000c3b00', 'snapshot-time':'entry', 'gpr-snapshot':'saved',
+    medeleg:'0xf4b4fd',
+    'walk-stage':'s', 'walk-address':'0x200000000', 'walk-root':'0x0',
+    'walk-access':'write', 'walk-privilege':'unknown', 'walk-sum':'unknown', 'walk-mxr':'unknown',
+    'walk-ad':'unknown', 'walk-profile':'base'
+  };
+  Object.entries(values).forEach(([id, value]) => { get(id).value = value; });
+  get('gpr-13').value = '0x200000000';  // x13：与 tval 同值，地址来源的直接线索
+  get('gpr-14').value = '0xfff53ac0';   // x14：疑似基址 / 栈附近值，待结合指令核对
+  get('gpr-11').value = '0x10000';      // x11：与算址相关的候选操作数
 }
 
 function init() {
@@ -1333,6 +1363,13 @@ function init() {
         sessionStorage.setItem('riscv-trap-instruction', JSON.stringify({ version:1, xlen:Number(get('xlen').value), word:'0x' + word.toString(16) }));
         get('example-sync-status').textContent = '示例已同步至寄存器位域和指令编码，直接切换页面即可查看。';
       } catch (error) { get('example-sync-status').textContent = '指令未同步：' + error.message; }
+    }
+  });
+  get('load-access-fault-example').addEventListener('click', () => {
+    loadAccessFaultExample();
+    renderDecode();
+    if (syncRegisterSnapshot(null, false)) {
+      get('example-sync-status').textContent = '真实日志示例已载入：故障指令机器码未采集，已按缺少处理；可从同一轮 ELF 反汇编 EPC=0x80200de6 补齐。';
     }
   });
   renderDecode();
