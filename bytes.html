@@ -76,7 +76,7 @@
         <div class="input-field">
           <input id="number-input" type="text" aria-label="字节数" value="0x40000000" placeholder="例如 0x40000000 或 1073741824"
             autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4096"
-            aria-describedby="input-tip input-error" aria-invalid="false">
+            aria-describedby="input-error" aria-invalid="false">
         </div>
         <select id="display-base" aria-label="输入数字显示进制">
           <option value="16" selected>十六进制</option>
@@ -84,7 +84,6 @@
         </select>
         <button type="button" id="clear-btn">清空</button>
       </div>
-      <p class="tip" id="input-tip">默认以十六进制显示，可切换为十进制；结束编辑后按所选进制显示。输入自动识别：0x 前缀或含 A–F 的整数按十六进制，纯数字按十进制。纯数字十六进制请加 0x。支持数字间单个下划线分组（如 0x0000_0001_0000_0000 或 1_024）；仅接受非负整数，最多 4096 个字符。不支持科学计数法；例如 1e3 会按十六进制解析为 483。</p>
       <p class="error" id="input-error" role="alert" hidden></p>
     </section>
     <section class="section" aria-labelledby="units-title">
