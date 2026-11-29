@@ -8,18 +8,18 @@
 <link rel="stylesheet" href="tufte.css">
 <style>
   /* 页面专属布局（基础主题见 tufte.css） */
-  .card h2 { margin:0 0 4px; font-size:20px; }
-  .desc { font-size:15px; margin-bottom:12px; }
-  .bits-wrap { overflow-x:auto; padding:4px 2px 8px; contain:layout paint; }
+  .card h2 { margin:0 0 8px; font-size:20px; }
+  .desc { font-size:15px; margin-bottom:14px; }
+  .bits-wrap { overflow-x:auto; padding:6px 2px 10px; contain:layout paint; }
   .bit-labels, .row { display:grid; grid-template-columns:repeat(var(--bits),minmax(0,1fr)); min-width:calc(var(--bits) * 32px); }
-  .row { margin-bottom:10px; }
+  .row { margin-bottom:12px; }
   .cell { min-width:0; min-height:68px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; position:relative; }
   .cell-label { font:600 14px/1.4 var(--mono); white-space:nowrap; flex-shrink:0; }
   .cell.narrow .cell-label { writing-mode:vertical-rl; font-size:13px; }
   table { font-size:15px; margin-top:8px; }
   th, td { padding:5px 9px; }
   .hidden { display:none; }
-  .value-panel { background:#f7f4ea; border:1px solid var(--line); border-radius:2px; padding:12px; margin:12px 0; }
+  .value-panel { background:#f7f4ea; border:1px solid var(--line); border-radius:2px; padding:12px; margin:16px 0; }
   .value-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
   .value-input, .field-input { font:14px var(--mono); padding:7px 8px; border:1px solid #b9b7a5; border-radius:2px; max-width:100%; background:#fffdf6; color:var(--fg); }
   .value-input { width:25ch; height:34px; }
@@ -29,7 +29,7 @@
   .value-divider { width:1px; align-self:stretch; background:var(--line); }
   .search-input { flex:1 1 220px; min-width:180px; height:34px; font:14px var(--mono); padding:0 10px 0 28px; border:1px solid #b9b7a5; border-radius:2px; background:#fffdf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a00000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat left 9px center; color:var(--fg); }
   .value-panel .hint { font-size:14px; margin:6px 0 0; }
-  .binary-value { display:block; overflow-wrap:anywhere; font:13px/1.8 var(--mono); margin-top:8px; }
+  .binary-value { display:block; overflow-wrap:anywhere; font:13px/1.8 var(--mono); margin-top:10px; }
   .bit-values { display:grid; grid-template-columns:repeat(var(--bits),minmax(0,1fr)); min-width:calc(var(--bits) * 32px); }
   .bit-value { padding:4px 0; font:14px var(--mono); cursor:pointer; }
   .cell[role="button"] { cursor:pointer; }
@@ -37,7 +37,7 @@
   .cell.narrow .cell-value { writing-mode:vertical-rl; white-space:nowrap; }
   .field-meaning { display:block; color:#7c0000; font-size:13px; line-height:1.4; }
   .field-meaning:empty::after { content:'4'; color:#b0aea0; }
-  .field-details { margin-top:8px; }
+  .field-details { margin-top:10px; }
   .field-details > summary { cursor:pointer; padding:5px 0; font-size:14px; color:var(--muted); }
   .value-reset { height:34px; padding:0 14px; }
   .value-ops { display:flex; flex-wrap:wrap; gap:8px; }

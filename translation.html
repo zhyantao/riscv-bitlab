@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="tufte.css">
 <style>
   /* 页面专属布局（基础主题见 tufte.css） */
-  h2 { margin:0; }
+  h2 { margin:0 0 12px; }
   .heading { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
   .desc { font-size:15px; line-height:1.7; }
-  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:16px; font-size:15px; }
+  .controls { display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-top:20px; font-size:15px; }
   .control { display:flex; flex-direction:column; gap:8px; }
   .control :is(input, select) { flex:1; }
   .control.grow { flex:1 1 300px; }
@@ -19,22 +19,22 @@
   input, button { padding:8px 12px; }
   input { width:100%; }
   button { font-size:14px; }
-  .examples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; font-size:14px; }
+  .examples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:20px; font-size:14px; }
   .error { font-size:15px; line-height:1.7; overflow-wrap:anywhere; }
   .scroll { overflow-x:auto; padding:4px 2px 8px; }
   .bit-labels, .bit-row { display:grid; grid-template-columns:repeat(var(--bits),minmax(0,1fr)); min-width:1024px; }
-  .bit-row { margin-bottom:10px; }
+  .bit-row { margin-bottom:12px; }
   .field { min-width:0; min-height:68px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
   .field-name { font:600 14px/1.4 var(--mono); }
   .field code { background:transparent; padding:0; font-size:13px; }
   table { font-size:14px; margin-top:10px; }
   td code { white-space:nowrap; }
-  .notes { padding:12px 14px; margin-top:16px; font-size:15px; line-height:1.8; }
-  .sub-title { font-size:17px; font-weight:600; font-style:normal; margin:24px 0 6px; }
+  .notes { padding:12px 14px; margin-top:20px; font-size:15px; line-height:1.8; }
+  .sub-title { font-size:17px; font-weight:600; font-style:normal; margin:28px 0 10px; }
   .walk svg { display:block; width:100%; height:auto; min-width:900px; }
   .result { line-height:1.9; font-size:16px; overflow-wrap:anywhere; }
   ol { padding-left:24px; font-size:15px; line-height:1.9; }
-  .pte-scroll { overflow-x:auto; padding:4px 2px 8px; contain:layout paint; }
+  .pte-scroll { overflow-x:auto; padding:6px 2px 10px; contain:layout paint; }
   .pte-bitvalues, .pte-cells { display:grid; grid-template-columns:repeat(64,minmax(0,1fr)); min-width:1024px; contain:layout paint; }
   .pte-bitvalues { margin-bottom:10px; }
   .pte-bitvalues .bit-value { padding:4px 0; font:14px var(--mono); cursor:pointer; }
@@ -54,10 +54,10 @@
     pointer-events: none;
   }
   .pte-cell.nonzero::after { opacity: 1; }
-  .pte-value-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 6px; }
+  .pte-value-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 8px; }
   .pte-value-row input { width:24ch; }
   .pte-ops { display:flex; flex-wrap:wrap; gap:8px; }
-  .pte-binary { display:block; font:13px/1.8 var(--mono); margin:6px 0; overflow-wrap:anywhere; }
+  .pte-binary { display:block; font:13px/1.8 var(--mono); margin:8px 0; overflow-wrap:anywhere; }
   .pte-error { font-size:14px; }
   .pte-summary { font-size:14px; color:#7c0000; margin:6px 0; }
   .pte-meaning { color:#7c0000; font-size:13px; line-height:1.4; }
