@@ -12,13 +12,14 @@
   h3 { margin:0 0 14px; }
   .section { margin-top:28px; padding-top:24px; border-top:1px solid var(--line); }
   .desc, .tip { font-size:15px; line-height:1.7; }
-  .input-row { display:flex; flex-wrap:wrap; align-items:end; gap:12px; }
+  .input-row { display:flex; flex-wrap:wrap; align-items:stretch; gap:12px; }
   .input-field { flex:1 1 180px; min-width:0; }
   label { display:block; font-size:15px; margin-bottom:8px; }
   input, button { padding:9px 12px; }
   input { width:100%; }
-  #clear-btn { flex-shrink:0; }
-  #display-base { flex-shrink:0; padding:9px 30px 9px 10px; }
+  #clear-btn { flex-shrink:0; height:42px; display:inline-flex; align-items:center; }
+  #display-base { flex-shrink:0; height:42px; padding:0 30px 0 10px; }
+  #number-input { height:42px; }
   .bit-grid { display:grid; grid-template-columns:1fr; gap:24px; }
   .bit-group { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
   .bit-byte { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
@@ -29,18 +30,19 @@
   .bit-button:disabled { cursor:not-allowed; opacity:0.5; }
   table { table-layout:fixed; }
   th:first-child { width:26%; }
+  th:not(:first-child) { text-align:right; }
   td { font-family:var(--mono); overflow-wrap:anywhere; }
   td:first-child { font-family:inherit; color:var(--muted); }
-  .unit-value { width:calc(100% - 3ch - 6px); min-width:0; padding:6px; text-align:right; }
-  .unit { display:inline-block; width:3ch; text-align:left; margin-left:6px; color:var(--accent); font-size:13px; }
+  .unit-cell { display:flex; align-items:center; gap:6px; }
+  .unit-value { flex:1 1 auto; min-width:0; padding:6px; text-align:right; }
+  .unit { flex:none; width:30px; white-space:nowrap; color:var(--accent); font-size:13px; }
   @media (max-width:700px) {
     main { padding:12px; } .card { padding:14px; }
     .bit-grid { grid-template-columns:1fr; gap:12px; }
     .bit-group { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .bit-byte { gap:12px; }
     th, td { padding:10px 6px; } th:first-child { width:26%; }
-    .unit-value { min-width:0; }
-    .unit { margin-left:4px; }
+    .unit-cell { gap:4px; }
   }
 </style>
 </head>
@@ -89,7 +91,7 @@
     <section class="section" aria-labelledby="units-title">
       <h3 id="units-title">单位换算</h3>
       <table aria-label="字节单位换算结果">
-        <thead><tr><th scope="col">量级</th><th scope="col">十进制单位（每级 1000 字节倍数）</th><th scope="col">二进制单位（每级 1024 字节倍数）</th></tr></thead>
+        <thead><tr><th scope="col">量级</th><th scope="col">十进制单位</th><th scope="col">二进制单位</th></tr></thead>
         <tbody id="results"></tbody>
       </table>
       <p class="tip">1 B = 1 字节；1 MB = 1,000,000 B，1 MiB = 1,048,576 B。内存容量常用 1024 进制，标准单位为 KiB / MiB / GiB / TiB。</p>
@@ -152,7 +154,8 @@ const resultCells = units.map(([label, decimalUnit, binaryUnit], index) => {
     const divisor = (column === 0 ? 1000n : 1024n) ** BigInt(index);
     value.addEventListener('input', () => updateResults(value, divisor));
     const suffix = document.createElement('span'); suffix.className = 'unit'; suffix.textContent = unit;
-    cell.append(value, suffix); row.appendChild(cell); return value;
+    const cellInner = document.createElement('div'); cellInner.className = 'unit-cell';
+    cellInner.append(value, suffix); cell.appendChild(cellInner); row.appendChild(cell); return value;
   });
   document.getElementById('results').appendChild(row); return cells;
 });
