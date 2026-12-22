@@ -1,0 +1,8 @@
+/* 地址来源的语义色，与 tufte.css 中的位域格配色对应。 */
+:root {
+  --ppn-bg: #e2ecd9;
+  --ppn-ink: #315623;
+  --vpn-ink: #304f73;
+  --offset-ink: #715712;
+  --bit-rule: #b9b7a5;
+}
