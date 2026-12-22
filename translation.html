@@ -6,6 +6,7 @@
 <title>RISC-V 速查工具箱</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tufte.css">
+<link rel="stylesheet" href="translation-tokens.css">
 <style>
   /* 页面专属布局（基础主题见 tufte.css） */
   h2 { margin:0 0 12px; }
@@ -15,7 +16,7 @@
   .control { display:flex; flex-direction:column; gap:8px; }
   .control :is(input, select) { flex:1; }
   .control.grow { flex:1 1 300px; }
-  select { padding:8px 30px 8px 12px; }  /* 右侧 30px 留给下拉箭头 */
+  select { padding:8px 32px 8px 12px; }  /* 右侧 32px 留给下拉箭头 */
   input, button { padding:8px 12px; }
   input { width:100%; }
   button { font-size:14px; }
@@ -24,21 +25,21 @@
   .scroll { overflow-x:auto; padding:4px 2px 8px; }
   .bit-labels, .bit-row { display:grid; grid-template-columns:repeat(var(--bits),minmax(0,1fr)); min-width:1024px; }
   .bit-row { margin-bottom:12px; }
-  .field { min-width:0; min-height:68px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+  .field { min-width:0; min-height:68px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
   .field-name { font:600 14px/1.4 var(--mono); }
   .field code { background:transparent; padding:0; font-size:13px; }
   table { font-size:14px; margin-top:10px; }
   td code { white-space:nowrap; }
   .notes { padding:12px 14px; margin:20px 0; font-size:15px; line-height:1.8; }
-  .sub-title { font-size:17px; font-weight:600; font-style:normal; margin:28px 0 10px; }
+  .sub-title { font-size:18px; font-weight:600; font-style:normal; margin:28px 0 10px; }
   .walk svg { display:block; width:100%; height:auto; min-width:900px; }
   .result { line-height:1.9; font-size:16px; overflow-wrap:anywhere; }
   ol { padding-left:24px; font-size:15px; line-height:1.9; }
   .pte-scroll { overflow-x:auto; padding:6px 2px 10px; contain:layout paint; }
-  .pte-bitvalues, .pte-cells { display:grid; grid-template-columns:repeat(64,minmax(0,1fr)); min-width:1024px; contain:layout paint; }
+  .pte-bitvalues, .pte-cells { display:grid; grid-template-columns:repeat(var(--bits),minmax(0,1fr)); min-width:1024px; contain:layout paint; }
   .pte-bitvalues { margin-bottom:10px; }
   .pte-bitvalues .bit-value { padding:4px 0; font:14px var(--mono); cursor:pointer; }
-  .pte-cell { min-width:0; min-height:56px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid #b9b7a5; font:600 13px/1.4 var(--mono); cursor:pointer; position:relative; user-select:none; -webkit-user-select:none; }
+  .pte-cell { min-width:0; min-height:56px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid var(--bit-rule); font:600 13px/1.4 var(--mono); cursor:pointer; position:relative; user-select:none; -webkit-user-select:none; }
   .pte-cell.rsv { cursor:default; }
   .pte-cell .pte-cell-value { font-size:12px; }
   .pte-cell::after {
@@ -50,7 +51,7 @@
     height: 3px;
     background: var(--accent);
     opacity: 0;
-    transition: opacity .08s ease;
+    transition: opacity 100ms ease;
     pointer-events: none;
   }
   .pte-cell.nonzero::after { opacity: 1; }
@@ -59,9 +60,22 @@
   .pte-ops { display:flex; flex-wrap:wrap; gap:8px; }
   .pte-binary { display:block; font:13px/1.8 var(--mono); margin:8px 0; overflow-wrap:anywhere; }
   .pte-error { font-size:14px; }
-  .pte-summary { font-size:14px; color:#7c0000; margin:6px 0; }
-  .pte-meaning { color:#7c0000; font-size:13px; line-height:1.4; }
+  .pte-summary { font-size:14px; color:var(--accent); margin:6px 0; }
+  .pte-meaning { color:var(--accent); font-size:13px; line-height:1.4; }
   #pte-fields input { width:14ch; }
+  .pa-section { margin:16px 0; padding-top:16px; border-top:1px solid var(--line); }
+  .pa-section h3 { margin:0; }
+  .ppn { background:var(--ppn-bg); color:var(--ppn-ink); }
+  .pa-section :is(.vpn-even, .vpn-odd) { color:var(--vpn-ink); }
+  .pa-section .offset { color:var(--offset-ink); }
+  #pa-va { font:13px/18px var(--mono); overflow-wrap:anywhere; }
+  #pte-title, #va { scroll-margin-top:160px; }
+  .pa-section .field { gap:4px; }
+  .pa-section small { font:12px/16px var(--mono); }
+  #pa-row { min-width:var(--pa-width); }
+  #pte-base, #pa-result { font:14px/20px var(--mono); overflow-wrap:anywhere; }
+  #pa-result { font-weight:600; }
+  @media (prefers-reduced-motion:reduce) { .pte-cell::after { transition:none; } }
   @media (max-width:600px) { main { padding:12px; } .card, .intro { padding:14px; } }
 </style>
 </head>
@@ -88,7 +102,7 @@
 <main>
   <section class="intro" aria-labelledby="calculator-title">
     <div class="heading"><h2 id="calculator-title">虚拟地址拆解</h2><span class="tag">Sv32 / Sv39 / Sv48 / Sv57</span></div>
-    <p class="desc">拆出各级 VPN 索引与 12 位页内偏移；可选输入根页表 PPN，计算首次访问的 PTE 物理地址。仅凭 VA 无法确定最终物理地址，本页不会模拟或伪造页表遍历。</p>
+    <p class="desc">输入 VA 拆解各级 VPN 和页内偏移。输入根页表 PPN 可定位首个 PTE；已有叶子 PTE 时，可直接<a href="#pte-title">合成物理地址</a>。</p>
     <div class="controls">
       <div class="control">
         <label for="mode">分页模式</label>
@@ -127,7 +141,7 @@
   </section>
   <section class="card" aria-labelledby="root-title">
     <div class="heading"><h2 id="root-title">根页表：首次 PTE 地址</h2><span class="tag">可选计算</span></div>
-    <p class="desc">输入 satp.PPN 字段值，不是完整 satp，也不是页表基址。基址 = PPN &lt;&lt; 12；输入格式与 VA 相同。留空则只拆解 VA。</p>
+    <p class="desc">输入 satp.PPN 字段值，不是完整 satp，也不是页表基址。基址 = PPN &lt;&lt; 12；输入格式与 VA 相同。留空不影响叶子 PTE 的地址合成。</p>
     <div class="control">
       <label for="root-ppn">根页表 PPN</label>
       <input id="root-ppn" type="text" placeholder="例如 0x80000 → 基址 0x80000000" spellcheck="false" autocomplete="off" aria-describedby="root-help root-error">
@@ -138,12 +152,12 @@
   </section>
   <section class="card" aria-labelledby="walk-title">
     <div class="heading"><h2 id="walk-title">页表遍历</h2><span id="walk-tag" class="tag"></span></div>
-    <p class="desc">从根页表开始，用最高级 VPN 索引 PTE。读到 PTE 后看 V 与 R/W/X：任一非 0 即为叶子，遍历结束；全 0 则为非叶子，用其 PPN 作为下一级页表基址，层级减 1 继续。</p>
+    <p class="desc">从最高级 VPN 开始索引。对合法的 PTE，R/W/X 全为 0 时用完整 PPN 定位下一级页表；R 或 X 为 1 时命中叶子。图中所有 PPN 分段都来自同一个叶子 PTE，不是逐级收集的。</p>
     <div class="scroll walk" tabindex="0" role="region" aria-label="页表遍历示意图，可横向滚动">
       <div id="walk-diagram"></div>
     </div>
     <h3 class="sub-title">大页（超级页）对照</h3>
-    <p class="desc">叶子项出现在第 i 级即为大页，不需要额外标志位；页大小随层级指数增长，要求 PTE.PPN 的低位为 0，VA 中较低级的 VPN 变为页内偏移。</p>
+    <p class="desc">L0 映射 4 KiB。若在更高的 Li 命中叶子，低 i 段 PPN 必须为 0，物理地址的对应位置直接取自 VA 的低 i 段 VPN。</p>
     <div class="scroll" tabindex="0" role="region" aria-label="大页对照表，可横向滚动">
       <table>
         <caption>按当前分页模式生成；Sv32 为 10 位 VPN、4 字节 PTE，其余为 9 位 VPN、8 字节 PTE。</caption>
@@ -153,17 +167,17 @@
     </div>
     <div class="notes">
       <p>PTE 地址 = 页表基址 + VPN[i] × PTE 字节数。它指向页表项本身，不是 VA 对应的数据地址。</p>
-      <p>V = 0、保留位置位、权限非法、A/D 位不满足，或已到末级仍需下探时，产生对应的页错误，而不是继续遍历。</p>
-      <p>图中的 offset 始终是 VA[11:0]；大页的低位偏移则包含较低级 VPN。本页只做地址拆解与首个 PTE 地址算术，不读内存、不解码 PTE、不模拟完整遍历。</p>
+      <p>图中的 offset 始终是 VA[11:0]。本页不读取内存，不模拟完整遍历。</p>
     </div>
   </section>
   <section class="card" aria-labelledby="pte-title">
-    <div class="heading"><h2 id="pte-title">页表项 PTE 位域</h2><span class="tag">Sv39 / Sv48 / Sv57 · 64 位</span></div>
-    <p class="desc">PTE 是内存中的页表数据结构，不是 CSR：遍历时按 <code>satp.PPN</code> 与 VPN 算出地址后从内存读取，没有独立的 CSR 地址。R/W/X 全为 0 表示非叶子项，PPN 指向下一级页表；否则为叶子项，PPN 给出物理页号。Sv32 使用 32 位 PTE，布局不同，本卡片不覆盖。</p>
+    <div class="heading"><h2 id="pte-title">页表项 PTE 位域</h2><span class="tag" id="pte-tag"></span></div>
+    <p class="desc">PTE 是内存中的页表项，不是 CSR。输入原始值或编辑下方分段，完整 PPN 与基址会同步更新。</p>
     <div class="pte-value-row">
-      <label for="pte-value">64 位原始值</label>
+      <label for="pte-value" id="pte-label">PTE 原始值</label>
       <input id="pte-value" type="text" value="0x0000000000000000" spellcheck="false" autocomplete="off" aria-describedby="pte-error">
       <span class="pte-ops">
+        <button id="leaf-sample" type="button">填入 VA + 叶子 PTE 示例</button>
         <button id="pte-reset" type="button" title="所有位置 0">清零</button>
         <button id="pte-fill" type="button" title="所有位置 1">全 1</button>
         <button id="pte-invert" type="button" title="所有位按位取反（NOT）">取反</button>
@@ -177,6 +191,20 @@
       <div id="pte-bitvalues" class="pte-bitvalues"></div>
       <div id="pte-cells" class="pte-cells"></div>
     </div>
+    <p id="pte-base"></p>
+    <section class="pa-section" aria-labelledby="pa-title">
+      <div class="heading">
+        <h3 class="sub-title" id="pa-title">物理地址 PA 合成</h3>
+        <label for="leaf-level">叶子层级</label>
+        <select id="leaf-level"></select>
+        <a href="#va" id="pa-va"></a>
+      </div>
+      <p id="pa-result" role="status"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="物理地址位域，按高位到低位排列">
+        <div class="bit-row" id="pa-row"></div>
+      </div>
+      <p class="desc">绿色取自 PTE，VPN 和 offset 取自 VA。只按基础分页编码检查叶子项与对齐，不判断访问权限、A/D 更新或扩展语义。</p>
+    </section>
     <div class="table-wrap">
       <table>
         <caption>高位 → 低位；点击字段格递增、点击位号翻转，或直接编辑字段值，位域图同步更新。</caption>
@@ -278,6 +306,32 @@ function pageSize(level, mode) {
   return (bytes >> shift).toString() + ' ' + unit;
 }
 
+// PTE 的 PPN 从 bit 10 开始，映射到 PA 的 bit 12 起。最高段占剩余位宽。
+function ppnFields(mode) {
+  return Array.from({length:mode.levels}, (_, index) => {
+    const level = mode.levels - 1 - index;
+    const lo = 10 + level * mode.vpnBits;
+    const hi = index === 0 ? 9 + mode.ppnBits : lo + mode.vpnBits - 1;
+    return { name:`PPN[${level}]`, level, hi, lo,
+      desc:`${hi - lo + 1} 位，对应 PA[${hi + 2}:${lo + 2}]` };
+  });
+}
+
+function paSources(mode, leaf) {
+  const parts = ppnFields(mode).map(({name, level, hi, lo}) => {
+    const fromVA = level < leaf;
+    return { hi:hi + 2, lo:lo + 2, name:fromVA ? `VPN[${level}]` : name,
+      color:fromVA ? (level % 2 ? 'vpn-odd' : 'vpn-even') : 'ppn' };
+  });
+  return [...parts, { hi:11, lo:0, name:'offset', color:'offset' }];
+}
+
+function alignmentRule(mode, level) {
+  if (!level) return '无需额外对齐';
+  const segments = level === 1 ? 'PPN[0]' : `PPN[${level - 1}] 至 PPN[0]`;
+  return `${segments} 必须为 0（低 ${level * mode.vpnBits} 位）`;
+}
+
 function svgText(x, y, text, options = {}) {
   const { size = 13, weight = 400, fill = '#111111', anchor = 'start', mono = false } = options;
   const family = mono
@@ -327,15 +381,13 @@ function renderWalk(decoded, pte) {
 
     svg.push('<rect x="' + branchX + '" y="' + boxY + '" width="' + branchW + '" height="' + boxH +
       '" rx="6" fill="#f2e9c8" stroke="#dddcd0"/>');
-    if (level === 0) {
-      svg.push(svgText(branchX + 14, boxY + 25, '叶子 → 4 KiB 基础页', { size: 13, weight: 600 }));
-      svg.push(svgText(branchX + 14, boxY + 44, 'PA = (PTE.PPN << 12) | VA[11:0]', { size: 11, mono: true, fill: '#55544a' }));
-      svg.push(svgText(branchX + 14, boxY + 60, '无对齐要求；VA 低 12 位直接作为页内偏移', { size: 11, fill: '#6b6b60' }));
-    } else {
-      svg.push(svgText(branchX + 14, boxY + 25, '叶子 → 大页 ' + pageSize(level, mode), { size: 13, weight: 600 }));
-      svg.push(svgText(branchX + 14, boxY + 44, '需 PTE.PPN[' + (level - 1) + ':0] = 0（低 ' + level * mode.vpnBits + ' 位为 0）', { size: 11, mono: true, fill: '#55544a' }));
-      svg.push(svgText(branchX + 14, boxY + 60, '页内偏移 = VA[' + (12 + level * mode.vpnBits - 1) + ':0]，含 VPN[' + (level - 1) + ':0]', { size: 11, fill: '#6b6b60' }));
-    }
+    const parts = paSources(mode, level).map(({name, color}) => {
+      const ink = color === 'ppn' ? 'ppn' : color === 'offset' ? 'offset' : 'vpn';
+      return `<tspan fill="var(--${ink}-ink)">${name}</tspan>`;
+    });
+    svg.push(svgText(branchX + 14, boxY + 20, '叶子 → ' + pageSize(level, mode) + (level ? ' 大页' : ' 基础页'), { weight:600 }));
+    svg.push(svgText(branchX + 14, boxY + 40, 'PA = { ' + parts.join(', ') + ' }', { size:12, mono:true, weight:600 }));
+    svg.push(svgText(branchX + 14, boxY + 58, alignmentRule(mode, level) + `；偏移取 VA[${11 + level * mode.vpnBits}:0]`, { size:11, fill:'var(--muted)' }));
     svg.push('<line x1="' + (boxX + boxW) + '" y1="' + cy + '" x2="' + (branchX - 8) + '" y2="' + cy +
       '" stroke="#6b6b60" marker-end="url(#walk-arrow)"/>');
     if (step < mode.levels - 1) {
@@ -364,8 +416,8 @@ function renderSuperpages(mode) {
     const cells = [
       'LEVEL ' + level + (level === 0 ? '（末级）' : level === mode.levels - 1 ? '（根）' : ''),
       pageSize(level, mode),
-      level === 0 ? '无（PPN 任意）' : 'PTE.PPN[' + (level - 1) + ':0] = 0，即低 ' + level * mode.vpnBits + ' 位为 0',
-      'VA[' + (12 + level * mode.vpnBits - 1) + ':0]' + (level === 0 ? '（12 位 offset）' : '（含 VPN[' + (level - 1) + ':0]）')
+      alignmentRule(mode, level),
+      `VA[${11 + level * mode.vpnBits}:0]（${paSources(mode, level).slice(-level - 1).map(p => p.name).join(' + ')}）`
     ];
     cells.forEach((text, index) => {
       const cell = document.createElement('td');
@@ -421,6 +473,7 @@ function renderBreakdown(decoded) {
   document.getElementById('breakdown').hidden = false;
 }
 
+let currentVA;
 function renderCalculator() {
   const mode = getMode(document.getElementById('mode').value);
   const vaInput = document.getElementById('va');
@@ -448,6 +501,8 @@ function renderCalculator() {
     vaError.textContent = error.message;
     vaInput.setAttribute('aria-invalid', 'true');
   }
+  currentVA = decoded;
+  renderPA();
   if (decoded) renderWalk(decoded, null);
   else renderWalkEmpty();
   if (!ppnInput.value.trim()) {
@@ -474,12 +529,13 @@ function renderCalculator() {
   }
 }
 
-/* ---------- PTE 位域编辑器（64 位，Sv39 / Sv48 / Sv57） ---------- */
-const PTE_FIELDS = [
+/* ---------- PTE 位域编辑器 ---------- */
+const PTE_HIGH = [
   { name:'N', hi:63, lo:63, desc:'NAPOT 连续页指示（Svnapot）；未实现该扩展时为保留位' },
   { name:'PBMT', hi:62, lo:61, desc:'页内存类型（Svpbmt）：0 按 PMA，1 非缓存一致，2 I/O 内存，3 保留' },
   { name:'Reserved', hi:60, lo:54, desc:'保留位，必须为 0', reserved:true },
-  { name:'PPN', hi:53, lo:10, desc:'物理页号：非叶子项指向下一级页表，叶子项给出物理页号' },
+];
+const PTE_FLAGS = [
   { name:'RSW', hi:9, lo:8, desc:'软件保留，硬件翻译时忽略' },
   { name:'D', hi:7, lo:7, desc:'Dirty：页已被写入；写入前需由硬件或软件置位' },
   { name:'A', hi:6, lo:6, desc:'Accessed：页已被访问；首次访问前需置位' },
@@ -502,84 +558,133 @@ const PTE_BOOL = {
   A:['页未被访问，访问前需先置位','页已被访问'],
   D:['页未被修改，写入前需先置位','页已被修改'],
 };
+let pteMode, pteFields;
 let pteValue = 0n;
 const pteFieldRows = [];
 const pteBitButtons = [];
 const pteCellEls = [];
 
-function pteBitMask(bits) { return (1n << BigInt(bits)) - 1n; }
-function pteReadField(hi, lo) { return (pteValue >> BigInt(lo)) & pteBitMask(hi - lo + 1); }
+function pteReadField(hi, lo) { return (pteValue >> BigInt(lo)) & mask(hi - lo + 1); }
 function pteWriteField(hi, lo, next) {
-  const m = pteBitMask(hi - lo + 1) << BigInt(lo);
+  const m = mask(hi - lo + 1) << BigInt(lo);
   pteValue = (pteValue & ~m) | ((next << BigInt(lo)) & m);
 }
-function pteParseInteger(text, width) {
-  const input = text.trim();
-  if (!/^(?:0x[0-9a-f]+(?:_[0-9a-f]+)*|0b[01]+(?:_[01]+)*|[0-9]+(?:_[0-9]+)*)$/i.test(input)) {
-    throw new Error('请输入 0x 十六进制、0b 二进制或十进制非负整数；允许数字间单个下划线分组。');
-  }
-  const value = BigInt(input.replaceAll('_', ''));
-  if (value > pteBitMask(width)) throw new Error('数值超出 ' + width + ' 位范围（最大 0x' + pteBitMask(width).toString(16) + '）。');
-  return value;
-}
 function pteFieldMeaning(field, value) {
+  if (field.level !== undefined) return `${value}（十进制）`;
   if (field.name === 'RSW') return '软件保留：硬件忽略，供软件使用';
   if (PTE_ENUM[field.name]) return PTE_ENUM[field.name][value.toString()] ?? '保留 / 未定义编码';
   if (PTE_BOOL[field.name] && (field.hi !== field.lo || value <= 1n)) return PTE_BOOL[field.name][value.toString()] ?? '';
   return '';
 }
-function pteLeafSummary() {
-  if (!pteReadField(0, 0)) return 'V=0：PTE 无效，任何访问都产生页故障，其余字段无意义。';
-  const r = pteReadField(1, 1), w = pteReadField(2, 2), x = pteReadField(3, 3);
-  if (r === 0n && w === 0n && x === 0n) return 'V=1 且 R/W/X 全 0：非叶子（指针）项，PPN 指向下一级页表。';
-  const perms = (r ? 'R' : '-') + (w ? 'W' : '-') + (x ? 'X' : '-');
-  const illegal = w === 1n && r === 0n ? ' W=1 且 R=0 是非法组合，访问产生页故障。' : '';
-  return 'V=1 且 R/W/X=' + perms + '：叶子项，PPN 为物理页号。' + illegal;
+function decodePte(mode, value) {
+  const ppn = (value >> 10n) & mask(mode.ppnBits);
+  const base = ppn << 12n;
+  const r = value & 2n, w = value & 4n, x = value & 8n;
+  let reason = '';
+  if (!(value & 1n)) reason = 'V=0：PTE 无效。';
+  else if (w && !r) reason = 'W=1 且 R=0：基础分页编码非法。';
+  else if (value >> 54n) reason = 'PTE[63:54] 非零，含保留位或扩展编码，不按基础分页合成。';
+  else if (!r && !x) reason = value & 0xd0n
+    ? '非叶子项的 U、A、D 必须为 0。'
+    : 'R/W/X 全为 0：非叶子项，完整 PPN 指向下一级页表。';
+  return { ppn, base, reason, summary:reason || `叶子项，权限 ${r ? 'R' : '-'}${w ? 'W' : '-'}${x ? 'X' : '-'}` };
 }
-function pteHex16(value) { return '0x' + value.toString(16).padStart(16, '0'); }
+
+function composePA(decoded, pte, level) {
+  const {mode, va} = decoded;
+  const lowBits = level * mode.vpnBits;
+  if (pte.reason) return {message:'请填入有效叶子 PTE，或使用上方示例。'};
+  if (pte.ppn & mask(lowBits)) {
+    const bad = ppnFields(mode).filter(f => f.level < level &&
+      ((pte.ppn >> BigInt(f.lo - 10)) & mask(f.hi - f.lo + 1)));
+    return {message:`${pageSize(level, mode)} 大页未对齐：${bad.map(f => f.name).join('、')} 非零。${alignmentRule(mode, level)}。`, fault:true};
+  }
+  const offset = va & mask(12 + lowBits);
+  return {pa:pte.base | offset, offset};
+}
+
+function renderPA() {
+  const level = Number(document.getElementById('leaf-level').value);
+  const result = document.getElementById('pa-result');
+  const row = document.getElementById('pa-row');
+  const vaLink = document.getElementById('pa-va');
+  const invalid = document.querySelector('#pte-value[aria-invalid="true"], #pte-fields [aria-invalid="true"]');
+  const pte = decodePte(pteMode, pteValue);
+  vaLink.textContent = currentVA ? 'VA = ' + hex(currentVA.va) : '修正 VA';
+  document.getElementById('pte-base').textContent = invalid ? '' :
+    `PTE.PPN = ${hex(pte.ppn)}（${pteMode.ppnBits} 位） · PPN << 12 = ${hex(pte.base)}`;
+  document.getElementById('pte-summary').textContent = invalid ? '输入有误，位域图暂未更新。' : pte.summary;
+  const mapping = invalid ? {message:'请修正 PTE 输入。'} : !currentVA ? {message:'请先修正虚拟地址。'} : composePA(currentVA, pte, level);
+  result.classList.toggle('error', !!mapping.fault);
+  result.textContent = mapping.message || `PA = ${hex(mapping.pa)}（基址 ${hex(pte.base)} + 页内偏移 ${hex(mapping.offset)}）`;
+  row.replaceChildren();
+  const width = pteMode.ppnBits + 12;
+  row.style.setProperty('--bits', width);
+  row.style.setProperty('--pa-width', width * 14 + 'px');
+  for (const part of paSources(pteMode, level)) {
+    const bits = part.hi - part.lo + 1;
+    const cell = element('div', 'field ' + part.color);
+    cell.style.gridColumn = 'span ' + bits;
+    cell.append(element('small', '', `PA[${part.hi}:${part.lo}]`), element('span', 'field-name', part.name));
+    if (mapping.pa !== undefined) cell.append(element('code', '', hex((mapping.pa >> BigInt(part.lo)) & mask(bits))));
+    row.append(cell);
+  }
+}
 
 function renderPte(origin) {
   const valueInput = document.getElementById('pte-value');
-  if (origin !== valueInput) valueInput.value = pteHex16(pteValue);
+  if (origin !== valueInput) valueInput.value = hex(pteValue, pteMode.bits / 4);
   valueInput.setAttribute('aria-invalid', 'false');
   document.getElementById('pte-error').textContent = '';
-  document.getElementById('pte-binary').textContent = '二进制：' + pteValue.toString(2).padStart(64, '0').match(/.{1,4}/g).join(' ');
-  document.getElementById('pte-summary').textContent = pteLeafSummary();
+  document.getElementById('pte-binary').textContent = '二进制：' + pteValue.toString(2).padStart(pteMode.bits, '0').match(/.{1,4}/g).join(' ');
   pteBitButtons.forEach((btn, i) => {
-    const bit = 63 - i;
+    const bit = pteMode.bits - 1 - i;
     const on = ((pteValue >> BigInt(bit)) & 1n) === 1n;
     btn.textContent = on ? '1' : '0';
     btn.setAttribute('aria-pressed', String(on));
   });
   pteCellEls.forEach((cell, i) => {
-    const field = PTE_FIELDS[i];
+    const field = pteFields[i];
     if (field.reserved) return;
     const fv = pteReadField(field.hi, field.lo);
     cell.querySelector('.pte-cell-value').textContent = field.hi === field.lo ? fv.toString() : '0x' + fv.toString(16);
     cell.classList.toggle('nonzero', fv !== 0n);
   });
-  pteFieldRows.forEach(({ field, editor, meaning }) => {
+  pteFieldRows.forEach(({ field, editor, meaning, fieldError }) => {
+    fieldError.textContent = '';
     const fv = pteReadField(field.hi, field.lo);
     if (editor !== origin) editor.value = field.hi === field.lo ? fv.toString() : '0x' + fv.toString(16);
     editor.setAttribute('aria-invalid', 'false');
     meaning.textContent = pteFieldMeaning(field, fv);
   });
+  renderPA();
 }
 
-function initPteEditor() {
-  const valueInput = document.getElementById('pte-value');
-  const errorBox = document.getElementById('pte-error');
+function buildPteEditor(mode, selectedLevel) {
+  pteMode = mode;
+  pteFields = [...(mode.bits === 64 ? PTE_HIGH : []), ...ppnFields(mode), ...PTE_FLAGS];
+  document.getElementById('pte-tag').textContent = `${mode.name} · ${mode.bits} 位`;
+  document.getElementById('pte-label').textContent = `${mode.bits} 位原始值`;
+  const levelSelect = document.getElementById('leaf-level');
+  levelSelect.replaceChildren();
+  for (let level = 0; level < mode.levels; level++) {
+    levelSelect.add(new Option(`L${level} · ${pageSize(level, mode)}`, String(level)));
+  }
+  if (selectedLevel >= 0 && selectedLevel < mode.levels) levelSelect.value = String(selectedLevel);
   const labels = document.getElementById('pte-labels');
   const bitValues = document.getElementById('pte-bitvalues');
   const cells = document.getElementById('pte-cells');
   const fieldBody = document.getElementById('pte-fields');
-  labels.style.setProperty('--bits', '64');
-  for (let bit = 63; bit >= 0; bit--) {
+  pteBitButtons.length = pteCellEls.length = pteFieldRows.length = 0;
+  fieldBody.replaceChildren();
+  for (const node of [labels, bitValues, cells]) {
+    node.replaceChildren();
+    node.style.setProperty('--bits', mode.bits);
+  }
+  for (let bit = mode.bits - 1; bit >= 0; bit--) {
     const label = document.createElement('span');
     label.textContent = bit;
     labels.appendChild(label);
-  }
-  for (let bit = 63; bit >= 0; bit--) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'bit-value';
@@ -588,10 +693,10 @@ function initPteEditor() {
     bitValues.appendChild(btn);
     pteBitButtons.push(btn);
   }
-  PTE_FIELDS.forEach((field, index) => {
+  pteFields.forEach((field, index) => {
     const width = field.hi - field.lo + 1;
     const cell = document.createElement('div');
-    cell.className = 'pte-cell ' + (field.reserved ? 'rsv' : 'c' + (index % 5));
+    cell.className = 'pte-cell ' + (field.reserved ? 'rsv' : field.level !== undefined ? 'ppn' : 'c' + (index % 5));
     cell.style.gridColumn = 'span ' + width;
     const range = field.hi === field.lo ? String(field.hi) : field.hi + ':' + field.lo;
     cell.title = field.name + ' [' + range + '] ' + field.desc;
@@ -614,7 +719,7 @@ function initPteEditor() {
     cells.appendChild(cell);
     pteCellEls.push(cell);
   });
-  PTE_FIELDS.forEach(field => {
+  pteFields.forEach(field => {
     if (field.reserved) return;
     const tr = document.createElement('tr');
     const range = field.hi === field.lo ? String(field.hi) : field.hi + ':' + field.lo;
@@ -638,46 +743,64 @@ function initPteEditor() {
     descTd.textContent = field.desc;
     editor.addEventListener('input', () => {
       try {
-        const next = pteParseInteger(editor.value, field.hi - field.lo + 1);
+        const next = parseUnsigned(editor.value, field.hi - field.lo + 1, field.name);
         pteWriteField(field.hi, field.lo, next);
         renderPte(editor);
       } catch (error) {
         fieldError.textContent = error.message;
         editor.setAttribute('aria-invalid', 'true');
+        renderPA();
       }
     });
     valueTd.append(editor, fieldError);
     tr.append(bitTd, nameTd, valueTd, meaningTd, descTd);
     fieldBody.appendChild(tr);
-    pteFieldRows.push({ field, editor, meaning });
+    pteFieldRows.push({ field, editor, meaning, fieldError });
   });
-  valueInput.addEventListener('input', () => {
-    try {
-      pteValue = pteParseInteger(valueInput.value, 64);
-      renderPte(valueInput);
-    } catch (error) {
-      errorBox.textContent = error.message;
-      valueInput.setAttribute('aria-invalid', 'true');
-    }
-  });
-  const pteMask = pteBitMask(64);
-  document.getElementById('pte-reset').addEventListener('click', () => { pteValue = 0n; renderPte(); });
-  document.getElementById('pte-fill').addEventListener('click', () => { pteValue = pteMask; renderPte(); });
-  document.getElementById('pte-invert').addEventListener('click', () => { pteValue = pteMask ^ pteValue; renderPte(); });
-  renderPte();
 }
 
-function syncPteFromInput() {
+function syncPteFromInput(keepText = true) {
+  const input = document.getElementById('pte-value');
   try {
-    pteValue = pteParseInteger(document.getElementById('pte-value').value, 64);
-  } catch {
-    pteValue = 0n;
+    pteValue = parseUnsigned(input.value, pteMode.bits, 'PTE');
+  } catch (error) {
+    if (!keepText) {
+      pteValue = 0n;
+      renderPte(input);
+    }
+    document.getElementById('pte-error').textContent = error.message;
+    input.setAttribute('aria-invalid', 'true');
+    renderPA();
+    return;
   }
-  renderPte();
+  renderPte(keepText ? input : null);
+}
+
+function initPteEditor() {
+  document.getElementById('pte-value').addEventListener('input', () => syncPteFromInput());
+  document.getElementById('leaf-level').addEventListener('change', renderPA);
+  document.getElementById('leaf-sample').addEventListener('click', () => {
+    const topShift = BigInt((pteMode.levels - 1) * pteMode.vpnBits);
+    const ppn = 2n << topShift; // 每个可选层级都满足对齐要求
+    pteValue = (ppn << 10n) | 0xc7n;
+    document.getElementById('va').value = modeSamples(pteMode.name).example;
+    renderCalculator();
+    renderPte();
+  });
+  document.getElementById('pte-reset').addEventListener('click', () => { pteValue = 0n; renderPte(); });
+  document.getElementById('pte-fill').addEventListener('click', () => { pteValue = mask(pteMode.bits); renderPte(); });
+  document.getElementById('pte-invert').addEventListener('click', () => { pteValue ^= mask(pteMode.bits); renderPte(); });
 }
 
 function initCalculator() {
-  document.getElementById('mode').addEventListener('change', renderCalculator);
+  const modeSelect = document.getElementById('mode');
+  const levelSelect = document.getElementById('leaf-level');
+  function refreshMode(level) {
+    buildPteEditor(getMode(modeSelect.value), level);
+    syncPteFromInput(false);
+    renderCalculator();
+  }
+  modeSelect.addEventListener('change', () => refreshMode(Number(levelSelect.value)));
   ['va', 'root-ppn'].forEach(id => document.getElementById(id).addEventListener('input', renderCalculator));
   ['sample', 'upper', 'maximum'].forEach(id => {
     document.getElementById(id).addEventListener('click', () => {
@@ -687,13 +810,15 @@ function initCalculator() {
       renderCalculator();
     });
   });
-  renderCalculator();
-  PageState.bind({ render:() => { renderCalculator(); syncPteFromInput(); } });
+  const state = PageState.load();
+  // 恢复分页模式后才能建立对应的层级选项，尤其是 Sv57 的 L4。
+  if (!state) refreshMode(0);
+  PageState.bind({ state, render:() => refreshMode(Number(state.controls?.['leaf-level']?.value)) });
 }
 
 if (typeof document !== 'undefined') {
-  initCalculator();
   initPteEditor();
+  initCalculator();
 }
 </script>
 <footer class="site-footer">
